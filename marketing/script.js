@@ -74,6 +74,8 @@ if (toolResults && typeof proposalTools !== 'undefined') {
   Object.keys(toolFamilies).forEach((family) => {
     const option = document.createElement('option'); option.value = family; option.textContent = family; category.appendChild(option);
   });
+  const preset = new URLSearchParams(location.search).get("q");
+  if (preset) search.value = preset;
   const render = () => {
     const term = search.value.trim().toLowerCase();
     const filtered = proposalTools.filter((tool) =>
