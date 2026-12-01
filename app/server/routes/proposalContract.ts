@@ -39,7 +39,6 @@ import { RolesReplaceSchema, parseHeaviest, roleView } from "../proposalRoles.js
 import { markWrittenParts, writtenKeysForPatch } from "../proposalWrittenState.js";
 import { proposalLinks, proposalPortalUrl, webPublicUrl } from "../publicUrls.js";
 import { diffVersions, workspaceFor } from "../proposalReview.js";
-import { prismaCompletionStore } from "../proposalCompletion.js";
 import { prismaProgressStore, proposalProgress } from "../proposalProgress.js";
 import { EXPORT_FORMATS, exportExtras, parseExportFormat, proposalMarkdown } from "../proposalExport.js";
 import {
