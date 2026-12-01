@@ -28,6 +28,7 @@
     .xy-mark img,.xy-mark .orbit-chip{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;object-fit:contain;display:block}
     .xy-mark.orbit{width:40px;height:40px;z-index:3}
     .xy-mark.orbit .orbit-chip{width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:var(--teal);border-color:#36515a;font:700 22px var(--display)}
+    .xy-mark .letter{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#e8ede8;color:#315f57;display:grid;place-items:center;font:700 12px var(--display)}
     .xy-mark .tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);display:none;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:11px var(--sans);white-space:nowrap;z-index:4}
     .xy-mark:hover,.xy-mark:focus-visible{z-index:5}
     .xy-mark:hover .tip,.xy-mark:focus-visible .tip{display:block}
@@ -55,8 +56,8 @@
     <section class="inner-hero positioning-hero">
       <div class="container">
         <p class="eyebrow dark">CATEGORY SCATTERS</p>
-        <h1>Three maps. Same field. Different questions.</h1>
-        <p>Orbit is not the most decision-centered product here. CPQ and bid/no-bid suites already own that. The interesting gaps are MCP versus a traditional app, and whether the tool ends at a file or continues into delivery. Placements are editorial.</p>
+        <h1>Four maps. Same field. Different questions.</h1>
+        <p>Orbit is not the most decision-centered product here, and it is weak on human authoring suites. Enterprise teams catch up in Word plugins and library desks. Orbit assumes bulk content arrives through the agent; people still rewrite a sentence by hand, but they do not build the proposal in a desktop editor. Placements are editorial.</p>
       </div>
     </section>
     <section class="section">
@@ -82,6 +83,16 @@
             <h3>The requester shapes the brief</h3>
             <p>The other side supplies structure and intent — a questionnaire, a portal, or a working conversation — instead of only receiving a packet.</p>
           </article>
+          <article>
+            <div class="pair">Human authoring suite</div>
+            <h3>People compose in tools they already know</h3>
+            <p>Word plugins, desktop co-authoring, library editors, track changes, section owners. This is how most enterprise proposal shops still catch up. Orbit scores low: there is no Word plugin, and advanced editing is not the product.</p>
+          </article>
+          <article>
+            <div class="pair">Agent-first bulk</div>
+            <h3>Talk to the agent, then refine</h3>
+            <p>The bulk of the draft comes from conversation with the agent. Manual edit exists so you are not stuck for ten minutes on one sentence. Humans refine; they are not expected to type the proposal into existence.</p>
+          </article>
         </div>
 
         <div class="chart-block">
@@ -98,12 +109,18 @@
 
         <div class="chart-block">
           <h2>Questionnaire versus composed opportunity</h2>
-          <p>Left: fill the buyer’s given RFP. Right: help shape what should be offered. Bottom: the file is the destination (send, sign, track). Top: the approved decision continues into contract, billing, and delivery. Orbit’s claim is here, not on ethics tooling.</p>
+          <p>Left: the buyer already wrote the questions; you answer them. Right: you still have to figure out what to offer. Bottom: you are done when the PDF is sent, signed, and tracked. Top: the approved proposal becomes contract, billing, and the delivery plan. Orbit is built for the right and the top.</p>
           <div class="xy-plot" id="plot-work" role="img" aria-label="Scatter of questionnaire response versus opportunity composition, and document destination versus delivery handoff"></div>
         </div>
 
+        <div class="chart-block">
+          <h2>Human authoring versus agent bulk</h2>
+          <p>Right: Word plugins, desktop editors, library authoring — the enterprise catch-up path. Left: little of that. Top: staff and libraries write the mass of the text. Bottom: the agent writes the mass, and people patch. Orbit is bottom-left on purpose: you can rewrite a sentence without a fight, but you are not meant to compose the proposal in a human editor.</p>
+          <div class="xy-plot" id="plot-human" role="img" aria-label="Scatter of human authoring suites versus who supplies bulk proposal content"></div>
+        </div>
+
         <div class="roster" id="roster"></div>
-        <p class="comparison-note">Editorial placement from public category, December 2026. Marks are site favicons for identification only. Not a feature audit. Human-review and ethics controls are not plotted — Orbit does not lead that category.</p>
+        <p class="comparison-note">Editorial placement from public category, December 2026. Marks are site favicons for identification only. Not a feature audit.</p>
       </div>
     </section>
   </main>
@@ -114,37 +131,39 @@
       <span>© 2026 Orbit Proposal</span>
     </div>
   </footer>
+  <script src="/scatter-logo-data.js"></script>
   <script>
     const vendors = [
-      { id: "loopio", name: "Loopio", logo: "assets/scatter-logos/loopio.png", compose: [24, 84], mcp: [20, 86], work: [16, 42] },
-      { id: "responsive", name: "Responsive", logo: "assets/scatter-logos/responsive.png", compose: [28, 88], mcp: [22, 90], work: [18, 46] },
-      { id: "qvidian", name: "Qvidian", logo: "assets/scatter-logos/qvidian.png", compose: [20, 78], mcp: [18, 82], work: [14, 40] },
-      { id: "rfp360", name: "RFP360", logo: "assets/scatter-logos/rfp360.png", compose: [32, 74], mcp: [24, 78], work: [22, 38] },
-      { id: "expedience", name: "Expedience", logo: "assets/scatter-logos/expedience.png", compose: [18, 70], mcp: [16, 74], work: [20, 36] },
-      { id: "xaitporter", name: "XaitPorter", logo: "assets/scatter-logos/xaitporter.png", compose: [34, 80], mcp: [26, 80], work: [24, 44] },
-      { id: "altura", name: "Altura", logo: "assets/scatter-logos/altura.png", compose: [30, 66], mcp: [40, 72], work: [28, 48] },
-      { id: "rocketdocs", name: "RocketDocs", logo: "assets/scatter-logos/rocketdocs.png", compose: [36, 72], mcp: [28, 76], work: [26, 40] },
-      { id: "visiblethread", name: "VisibleThread", logo: "assets/scatter-logos/visiblethread.png", compose: [38, 64], mcp: [30, 70], work: [30, 34] },
-      { id: "autogenai", name: "AutogenAI", logo: "assets/scatter-logos/autogenai.png", compose: [40, 76], mcp: [52, 84], work: [34, 50] },
-      { id: "arphie", name: "Arphie", logo: "assets/scatter-logos/arphie.png", compose: [42, 82], mcp: [56, 80], work: [36, 52] },
-      { id: "inventive", name: "Inventive", logo: "assets/scatter-logos/inventive.png", compose: [44, 68], mcp: [50, 74], work: [38, 48] },
-      { id: "pandadoc", name: "PandaDoc", logo: "assets/scatter-logos/pandadoc.png", compose: [46, 52], mcp: [26, 48], work: [42, 18] },
-      { id: "proposify", name: "Proposify", logo: "assets/scatter-logos/proposify.png", compose: [48, 46], mcp: [24, 44], work: [46, 16] },
-      { id: "qwilr", name: "Qwilr", logo: "assets/scatter-logos/qwilr.png", compose: [50, 42], mcp: [28, 40], work: [48, 20] },
-      { id: "betterproposals", name: "Better Proposals", logo: "assets/scatter-logos/betterproposals.png", compose: [44, 38], mcp: [22, 36], work: [44, 14] },
-      { id: "getaccept", name: "GetAccept", logo: "assets/scatter-logos/getaccept.png", compose: [52, 36], mcp: [30, 34], work: [50, 22] },
-      { id: "deltek", name: "Deltek", logo: "assets/scatter-logos/deltek.png", compose: [54, 90], mcp: [18, 88], work: [32, 62] },
-      { id: "unanet", name: "Unanet", logo: "assets/scatter-logos/unanet.png", compose: [56, 86], mcp: [20, 84], work: [34, 58] },
-      { id: "govdash", name: "GovDash", logo: "assets/scatter-logos/govdash.png", compose: [58, 80], mcp: [48, 86], work: [40, 64] },
-      { id: "salesforce", name: "Salesforce CPQ", logo: "assets/scatter-logos/salesforce.png", compose: [78, 76], mcp: [16, 58], work: [54, 56] },
-      { id: "conga", name: "Conga", logo: "assets/scatter-logos/conga.png", compose: [74, 70], mcp: [18, 54], work: [52, 54] },
-      { id: "orbit", name: "Orbit", orbit: true, compose: [60, 44], mcp: [88, 28], work: [82, 86] }
+          { id: "loopio", name: "Loopio", compose: [24, 84], mcp: [20, 86], work: [16, 42], human: [82, 86] },
+      { id: "responsive", name: "Responsive", compose: [28, 88], mcp: [22, 90], work: [18, 46], human: [86, 88] },
+      { id: "qvidian", name: "Qvidian", compose: [20, 78], mcp: [18, 82], work: [14, 40], human: [84, 84] },
+      { id: "rfp360", name: "RFP360", compose: [32, 74], mcp: [24, 78], work: [22, 38], human: [72, 76] },
+      { id: "expedience", name: "Expedience", compose: [18, 70], mcp: [16, 74], work: [20, 36], human: [76, 80] },
+      { id: "xaitporter", name: "XaitPorter", compose: [34, 80], mcp: [26, 80], work: [24, 44], human: [88, 82] },
+      { id: "altura", name: "Altura", compose: [30, 66], mcp: [40, 72], work: [28, 48], human: [64, 70] },
+      { id: "rocketdocs", name: "RocketDocs", compose: [36, 72], mcp: [28, 76], work: [26, 40], human: [80, 78] },
+      { id: "visiblethread", name: "VisibleThread", compose: [38, 64], mcp: [30, 70], work: [30, 34], human: [68, 62] },
+      { id: "autogenai", name: "AutogenAI", compose: [40, 76], mcp: [52, 84], work: [34, 50], human: [48, 58] },
+      { id: "arphie", name: "Arphie", compose: [42, 82], mcp: [56, 80], work: [36, 52], human: [44, 56] },
+      { id: "inventive", name: "Inventive", compose: [44, 68], mcp: [50, 74], work: [38, 48], human: [46, 60] },
+      { id: "pandadoc", name: "PandaDoc", compose: [46, 52], mcp: [26, 48], work: [42, 18], human: [70, 52] },
+      { id: "proposify", name: "Proposify", compose: [48, 46], mcp: [24, 44], work: [46, 16], human: [66, 48] },
+      { id: "qwilr", name: "Qwilr", compose: [50, 42], mcp: [28, 40], work: [48, 20], human: [62, 46] },
+      { id: "betterproposals", name: "Better Proposals", compose: [44, 38], mcp: [22, 36], work: [44, 14], human: [60, 44] },
+      { id: "getaccept", name: "GetAccept", compose: [52, 36], mcp: [30, 34], work: [50, 22], human: [58, 42] },
+      { id: "deltek", name: "Deltek", compose: [54, 90], mcp: [18, 88], work: [32, 62], human: [78, 90] },
+      { id: "unanet", name: "Unanet", compose: [56, 86], mcp: [20, 84], work: [34, 58], human: [74, 86] },
+      { id: "govdash", name: "GovDash", compose: [58, 80], mcp: [48, 86], work: [40, 64], human: [52, 72] },
+      { id: "salesforce", name: "Salesforce CPQ", compose: [78, 76], mcp: [16, 58], work: [54, 56], human: [54, 64] },
+      { id: "conga", name: "Conga", compose: [74, 70], mcp: [18, 54], work: [52, 54], human: [72, 68] },
+      { id: "orbit", name: "Orbit", orbit: true, compose: [60, 44], mcp: [88, 28], work: [82, 86], human: [18, 22] }
     ];
 
     const plots = [
       { id: "plot-compose", field: "compose", axes: { top: "Seller-composed", bottom: "Buyer-composed", left: "Document-centered", right: "Decision-centered" } },
       { id: "plot-mcp", field: "mcp", axes: { top: "Bid factory / volume response", bottom: "Scoped expert services", left: "Traditional app UI", right: "MCP / agent-native" } },
-      { id: "plot-work", field: "work", axes: { top: "Governed handoff into delivery", bottom: "Document is the destination", left: "Answer the given questionnaire", right: "Compose the opportunity" } }
+      { id: "plot-work", field: "work", axes: { top: "Governed handoff into delivery", bottom: "Document is the destination", left: "Answer the given questionnaire", right: "Compose the opportunity" } },
+      { id: "plot-human", field: "human", axes: { top: "Staff and libraries write the bulk", bottom: "Agent writes the bulk; humans refine", left: "Sentence edit only", right: "Word plugins and authoring suites" } }
     ];
 
     function mark(v, field) {
@@ -164,10 +183,24 @@
         chip.textContent = "◒";
         el.appendChild(chip);
       } else {
-        const img = document.createElement("img");
-        img.src = v.logo;
-        img.alt = "";
-        el.appendChild(img);
+        const src = window.SCATTER_LOGOS && window.SCATTER_LOGOS[v.id];
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "";
+          img.addEventListener("error", function () {
+            const letter = document.createElement("span");
+            letter.className = "letter";
+            letter.textContent = v.name.charAt(0);
+            img.replaceWith(letter);
+          });
+          el.appendChild(img);
+        } else {
+          const letter = document.createElement("span");
+          letter.className = "letter";
+          letter.textContent = v.name.charAt(0);
+          el.appendChild(letter);
+        }
       }
       el.appendChild(tip);
       return el;
@@ -193,10 +226,18 @@
         chip.textContent = "◒";
         row.appendChild(chip);
       } else {
-        const img = document.createElement("img");
-        img.src = v.logo;
-        img.alt = "";
-        row.appendChild(img);
+        const src = window.SCATTER_LOGOS && window.SCATTER_LOGOS[v.id];
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "";
+          row.appendChild(img);
+        } else {
+          const letter = document.createElement("span");
+          letter.className = "orbit-chip";
+          letter.textContent = v.name.charAt(0);
+          row.appendChild(letter);
+        }
       }
       row.appendChild(document.createTextNode(v.name));
       roster.appendChild(row);

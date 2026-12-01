@@ -64,6 +64,7 @@ const marketingAssets = new Map([
   ["/styles.css", "styles.css"],
   ["/script.js", "script.js"],
   ["/tools-data.js", "tools-data.js"],
+  ["/scatter-logo-data.js", "scatter-logo-data.js"],
 ]);
 
 const clientOnlyRoutes = new Set(["/admin", "/portal", "/mcp/explained-b"]);
