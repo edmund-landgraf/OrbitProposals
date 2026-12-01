@@ -7,7 +7,8 @@
   <title>Enterprise proposal scatter — Orbit Proposal</title>
   <link rel="stylesheet" href="styles.css">
   <style>
-    .axis-key{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 42px}
+    .axis-key{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:56px 0 0}
+    .chart-block:first-child{margin-top:0}
     .axis-key article{padding:18px 20px;border:1px solid var(--line);border-radius:7px;background:var(--cream)}
     .axis-key h3{margin:0 0 8px;font:600 16px var(--display);letter-spacing:-.03em}
     .axis-key p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
@@ -62,6 +63,33 @@
     </section>
     <section class="section">
       <div class="container">
+        <div class="chart-block">
+          <h2>Who writes it, and what counts as done</h2>
+          <p>Same two fields as the positioning map. Orbit sits between buyer and seller composition. It is not parked at the far decision end; Salesforce CPQ and Conga are more decision-machinery than Orbit is.</p>
+          <div class="xy-plot" id="plot-compose" role="img" aria-label="Scatter of who writes the proposal versus whether the unit of work is a document or a decision"></div>
+        </div>
+
+        <div class="chart-block">
+          <h2>Traditional app versus MCP</h2>
+          <p>Left: people work inside a vendor UI. Right: the system is usable as tools from an agent client (MCP). Up: volume bid factory. Down: scoped expert services. This is the cleaner Orbit distinction. It is not an “AI enabled” axis.</p>
+          <div class="xy-plot" id="plot-mcp" role="img" aria-label="Scatter of traditional application versus MCP, and bid factory versus expert services"></div>
+        </div>
+
+        <div class="chart-block">
+          <h2>Questionnaire versus composed opportunity</h2>
+          <p>Left: the buyer already wrote the questions; you answer them. Right: you still have to figure out what to offer. Bottom: you are done when the PDF is sent, signed, and tracked. Top: the approved proposal becomes contract, billing, and the delivery plan. Orbit is built for the right and the top.</p>
+          <div class="xy-plot" id="plot-work" role="img" aria-label="Scatter of questionnaire response versus opportunity composition, and document destination versus delivery handoff"></div>
+        </div>
+
+        <div class="chart-block">
+          <h2>Human authoring versus agent bulk</h2>
+          <p>Right: Word plugins, desktop editors, library authoring — the enterprise catch-up path. Left: little of that. Top: staff and libraries write the mass of the text. Bottom: the agent writes the mass, and people patch. Orbit is bottom-left on purpose: you can rewrite a sentence without a fight, but you are not meant to compose the proposal in a human editor.</p>
+          <div class="xy-plot" id="plot-human" role="img" aria-label="Scatter of human authoring suites versus who supplies bulk proposal content"></div>
+        </div>
+
+        <div class="roster" id="roster"></div>
+        <p class="comparison-note">Editorial placement from public category, December 2026. Marks are site favicons for identification only. Not a feature audit.</p>
+
         <div class="axis-key">
           <article>
             <div class="pair">Document-centered</div>
@@ -94,33 +122,6 @@
             <p>The bulk of the draft comes from conversation with the agent. Manual edit exists so you are not stuck for ten minutes on one sentence. Humans refine; they are not expected to type the proposal into existence.</p>
           </article>
         </div>
-
-        <div class="chart-block">
-          <h2>Who writes it, and what counts as done</h2>
-          <p>Same two fields as the positioning map. Orbit sits between buyer and seller composition. It is not parked at the far decision end; Salesforce CPQ and Conga are more decision-machinery than Orbit is.</p>
-          <div class="xy-plot" id="plot-compose" role="img" aria-label="Scatter of who writes the proposal versus whether the unit of work is a document or a decision"></div>
-        </div>
-
-        <div class="chart-block">
-          <h2>Traditional app versus MCP</h2>
-          <p>Left: people work inside a vendor UI. Right: the system is usable as tools from an agent client (MCP). Up: volume bid factory. Down: scoped expert services. This is the cleaner Orbit distinction. It is not an “AI enabled” axis.</p>
-          <div class="xy-plot" id="plot-mcp" role="img" aria-label="Scatter of traditional application versus MCP, and bid factory versus expert services"></div>
-        </div>
-
-        <div class="chart-block">
-          <h2>Questionnaire versus composed opportunity</h2>
-          <p>Left: the buyer already wrote the questions; you answer them. Right: you still have to figure out what to offer. Bottom: you are done when the PDF is sent, signed, and tracked. Top: the approved proposal becomes contract, billing, and the delivery plan. Orbit is built for the right and the top.</p>
-          <div class="xy-plot" id="plot-work" role="img" aria-label="Scatter of questionnaire response versus opportunity composition, and document destination versus delivery handoff"></div>
-        </div>
-
-        <div class="chart-block">
-          <h2>Human authoring versus agent bulk</h2>
-          <p>Right: Word plugins, desktop editors, library authoring — the enterprise catch-up path. Left: little of that. Top: staff and libraries write the mass of the text. Bottom: the agent writes the mass, and people patch. Orbit is bottom-left on purpose: you can rewrite a sentence without a fight, but you are not meant to compose the proposal in a human editor.</p>
-          <div class="xy-plot" id="plot-human" role="img" aria-label="Scatter of human authoring suites versus who supplies bulk proposal content"></div>
-        </div>
-
-        <div class="roster" id="roster"></div>
-        <p class="comparison-note">Editorial placement from public category, December 2026. Marks are site favicons for identification only. Not a feature audit.</p>
       </div>
     </section>
   </main>
