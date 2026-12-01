@@ -10,7 +10,7 @@
     "build:web": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "build:shapes": "tsc -p packages/shapes/tsconfig.json",
     "build:api": "prisma generate --schema prisma/schema.prisma && tsc -p tsconfig.api.json",
-    "build:mcp": "npm --prefix unwh-mcp run build",
+    "build:mcp": "npm --prefix unwh-mcp install && npm --prefix unwh-mcp run build",
     "build:services": "npm run schemas:export && npm run build:api && npm run build:mcp",
     "build:all": "npm run build:web && npm run build:services",
     "schemas:export": "npm run build:shapes && node scripts/export-schemas.mjs",

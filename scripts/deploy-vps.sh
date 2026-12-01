@@ -27,6 +27,8 @@ fi
 if [[ -f app/package.json ]]; then
   echo "==> app npm install"
   npm --prefix app install
+  echo "==> unwh-mcp npm install"
+  npm --prefix app/unwh-mcp install
   npx --prefix app prisma generate --schema app/prisma/schema.prisma
   if [[ "$DO_MIGRATE" -eq 1 ]]; then
     npx --prefix app prisma migrate deploy --schema app/prisma/schema.prisma
