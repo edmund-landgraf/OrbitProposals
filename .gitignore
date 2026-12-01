@@ -1,0 +1,8 @@
+node_modules/
+app/node_modules/
+app/unwh-mcp/node_modules/
+app/dist/
+app/dist-api/
+app/unwh-mcp/dist/
+app/.env
+.env

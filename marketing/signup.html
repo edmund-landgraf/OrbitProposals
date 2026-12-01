@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — Orbit Proposal</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">◒</span><span>orbit<span class="brand-light">proposal</span></span></a>
+    <button class="menu-toggle" aria-expanded="false">Menu <span>☰</span></button>
+    <nav class="main-nav">
+      <a href="offer.html">Offer</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="pricing.html">Pricing</a>
+      <a class="nav-cta" href="contact.html?plan=partner">Contact us <span>↗</span></a>
+    </nav>
+  </header>
+  <main class="inner-page">
+    <section class="inner-hero pricing-hero">
+      <div class="container signup-layout">
+        <div>
+          <p class="eyebrow dark">SIGN UP</p>
+          <h1 id="signup-title">Create your workspace.</h1>
+          <p id="signup-lede">Your plan is already selected. Change it here if you meant a different one.</p>
+        </div>
+        <form class="signup-form" id="signup-form" onsubmit="return submitForm(event)">
+          <fieldset class="plan-choice">
+            <legend>Plan</legend>
+            <label class="plan-option"><input type="radio" name="plan" value="free" /> <span><strong>Free</strong><small>$0 forever · 1 author, 3 proposals</small></span></label>
+            <label class="plan-option"><input type="radio" name="plan" value="foundation" /> <span><strong>Foundation</strong><small>$29 / month · the plan most teams stay on</small></span></label>
+            <label class="plan-option"><input type="radio" name="plan" value="studio" /> <span><strong>Studio</strong><small>$79 / month · reviews and extra workspaces</small></span></label>
+          </fieldset>
+          <label>Name <input name="name" type="text" required autocomplete="name" /></label>
+          <label>Work email <input name="email" type="email" required autocomplete="email" placeholder="you@company.com" /></label>
+          <label>Company <input name="company" type="text" autocomplete="organization" /></label>
+          <button class="button button-accent" type="submit">Create workspace <span>↗</span></button>
+          <small id="form-status">Partner plans go through a conversation. <a href="contact.html?plan=partner">Contact us</a>.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="/"><span class="brand-mark">◒</span><span>orbit<span class="brand-light">proposal</span></span></a>
+      <span>Proposal operations for thoughtful teams.</span>
+      <span>© 2026 Orbit Proposal</span>
+    </div>
+  </footer>
+  <script src="script.js?v=4"></script>
+</body>
+</html>

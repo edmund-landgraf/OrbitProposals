@@ -1,0 +1,17 @@
+{
+  "name": "orbit-proposals-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Orbit Proposal marketing site + Unwhelm proposal app (one Node web process)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "import-app": "powershell -ExecutionPolicy Bypass -File scripts/import-app-from-unwhelm.ps1",
+    "build:app": "npm --prefix app run build:all",
+    "build:all": "npm run build:app",
+    "deploy:vps": "bash scripts/deploy-vps.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

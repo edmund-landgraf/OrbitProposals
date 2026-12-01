@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Three editorial scatters of enterprise proposal systems, including MCP versus traditional apps.">
+  <title>Enterprise proposal scatter — Orbit Proposal</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .axis-key{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 42px}
+    .axis-key article{padding:18px 20px;border:1px solid var(--line);border-radius:7px;background:var(--cream)}
+    .axis-key h3{margin:0 0 8px;font:600 16px var(--display);letter-spacing:-.03em}
+    .axis-key p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+    .axis-key .pair{color:#71827e;font:500 10px var(--mono);letter-spacing:.08em;margin-bottom:10px}
+    .chart-block{margin-top:56px}
+    .chart-block h2{margin:0 0 8px;font:600 28px var(--display);letter-spacing:-.04em}
+    .chart-block>p{margin:0 0 18px;color:var(--muted);max-width:720px}
+    .xy-plot{position:relative;height:540px;border:1px solid var(--line);border-radius:8px;background:
+      linear-gradient(90deg,transparent 49.8%,#cdd5d0 50%,transparent 50.2%),
+      linear-gradient(0deg,transparent 49.8%,#cdd5d0 50%,transparent 50.2%),
+      var(--paper)}
+    .xy-axis{position:absolute;color:#889691;font:10px var(--mono);letter-spacing:.06em;max-width:42%;text-align:center}
+    .xy-axis.top{top:12px;left:50%;transform:translateX(-50%)}
+    .xy-axis.bottom{bottom:12px;left:50%;transform:translateX(-50%)}
+    .xy-axis.left{left:10px;top:50%;transform:translateY(-50%) rotate(-90deg)}
+    .xy-axis.right{right:10px;top:50%;transform:translateY(-50%) rotate(90deg)}
+    .xy-mark{position:absolute;width:32px;height:32px;margin:0;border:0;padding:0;background:transparent;cursor:pointer;transform:translate(-50%,-50%);z-index:1}
+    .xy-mark img,.xy-mark .orbit-chip{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;object-fit:contain;display:block}
+    .xy-mark.orbit{width:40px;height:40px;z-index:3}
+    .xy-mark.orbit .orbit-chip{width:40px;height:40px;display:grid;place-items:center;background:var(--navy);color:var(--teal);border-color:#36515a;font:700 22px var(--display)}
+    .xy-mark .tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);display:none;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:11px var(--sans);white-space:nowrap;z-index:4}
+    .xy-mark:hover,.xy-mark:focus-visible{z-index:5}
+    .xy-mark:hover .tip,.xy-mark:focus-visible .tip{display:block}
+    .roster{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+    .roster span{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font:12px var(--sans)}
+    .roster img,.roster .orbit-chip{width:16px;height:16px;border-radius:4px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+    .roster .orbit-chip{display:grid;place-items:center;background:var(--navy);color:var(--teal);font-size:11px;border-color:#36515a}
+    @media(max-width:700px){.axis-key{grid-template-columns:1fr}.xy-plot{height:420px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="brand-mark">◒</span><span>orbit<span class="brand-light">proposal</span></span></a>
+    <button class="menu-toggle" aria-expanded="false">Menu <span>☰</span></button>
+    <nav class="main-nav">
+      <a href="offer.html">Offer</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="positioning.html">Positioning</a>
+      <a href="compare.html">Compare</a>
+      <a class="nav-cta" href="/#contact">Start a proposal <span>↗</span></a>
+    </nav>
+  </header>
+  <main class="inner-page">
+    <section class="inner-hero positioning-hero">
+      <div class="container">
+        <p class="eyebrow dark">CATEGORY SCATTERS</p>
+        <h1>Three maps. Same field. Different questions.</h1>
+        <p>Orbit is not the most decision-centered product here. CPQ and bid/no-bid suites already own that. The interesting gaps are MCP versus a traditional app, and whether the tool ends at a file or continues into delivery. Placements are editorial.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="axis-key">
+          <article>
+            <div class="pair">Document-centered</div>
+            <h3>The work is the artifact</h3>
+            <p>Success is a complete file or answer set: assemble library text, format, send, track. The system’s job is the document.</p>
+          </article>
+          <article>
+            <div class="pair">Decision-centered</div>
+            <h3>The work is the choice</h3>
+            <p>Success is a priced, scoped, approved, or no-bid outcome. The document is an output of that choice, not the product itself. Configure-price-quote and bid/no-bid desks sit further this way than Orbit.</p>
+          </article>
+          <article>
+            <div class="pair">Seller-composed</div>
+            <h3>The provider writes the offer</h3>
+            <p>Staff, libraries, and reviewers produce the response. Obvious in RFP shops and proposal studios.</p>
+          </article>
+          <article>
+            <div class="pair">Buyer-composed</div>
+            <h3>The requester shapes the brief</h3>
+            <p>The other side supplies structure and intent — a questionnaire, a portal, or a working conversation — instead of only receiving a packet.</p>
+          </article>
+        </div>
+
+        <div class="chart-block">
+          <h2>Who writes it, and what counts as done</h2>
+          <p>Same two fields as the positioning map. Orbit sits between buyer and seller composition. It is not parked at the far decision end; Salesforce CPQ and Conga are more decision-machinery than Orbit is.</p>
+          <div class="xy-plot" id="plot-compose" role="img" aria-label="Scatter of who writes the proposal versus whether the unit of work is a document or a decision"></div>
+        </div>
+
+        <div class="chart-block">
+          <h2>Traditional app versus MCP</h2>
+          <p>Left: people work inside a vendor UI. Right: the system is usable as tools from an agent client (MCP). Up: volume bid factory. Down: scoped expert services. This is the cleaner Orbit distinction. It is not an “AI enabled” axis.</p>
+          <div class="xy-plot" id="plot-mcp" role="img" aria-label="Scatter of traditional application versus MCP, and bid factory versus expert services"></div>
+        </div>
+
+        <div class="chart-block">
+          <h2>Questionnaire versus composed opportunity</h2>
+          <p>Left: fill the buyer’s given RFP. Right: help shape what should be offered. Bottom: the file is the destination (send, sign, track). Top: the approved decision continues into contract, billing, and delivery. Orbit’s claim is here, not on ethics tooling.</p>
+          <div class="xy-plot" id="plot-work" role="img" aria-label="Scatter of questionnaire response versus opportunity composition, and document destination versus delivery handoff"></div>
+        </div>
+
+        <div class="roster" id="roster"></div>
+        <p class="comparison-note">Editorial placement from public category, December 2026. Marks are site favicons for identification only. Not a feature audit. Human-review and ethics controls are not plotted — Orbit does not lead that category.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <a class="brand" href="/"><span class="brand-mark">◒</span><span>orbit<span class="brand-light">proposal</span></span></a>
+      <span>Proposal operations for thoughtful teams.</span>
+      <span>© 2026 Orbit Proposal</span>
+    </div>
+  </footer>
+  <script>
+    const vendors = [
+      { id: "loopio", name: "Loopio", logo: "assets/scatter-logos/loopio.png", compose: [24, 84], mcp: [20, 86], work: [16, 42] },
+      { id: "responsive", name: "Responsive", logo: "assets/scatter-logos/responsive.png", compose: [28, 88], mcp: [22, 90], work: [18, 46] },
+      { id: "qvidian", name: "Qvidian", logo: "assets/scatter-logos/qvidian.png", compose: [20, 78], mcp: [18, 82], work: [14, 40] },
+      { id: "rfp360", name: "RFP360", logo: "assets/scatter-logos/rfp360.png", compose: [32, 74], mcp: [24, 78], work: [22, 38] },
+      { id: "expedience", name: "Expedience", logo: "assets/scatter-logos/expedience.png", compose: [18, 70], mcp: [16, 74], work: [20, 36] },
+      { id: "xaitporter", name: "XaitPorter", logo: "assets/scatter-logos/xaitporter.png", compose: [34, 80], mcp: [26, 80], work: [24, 44] },
+      { id: "altura", name: "Altura", logo: "assets/scatter-logos/altura.png", compose: [30, 66], mcp: [40, 72], work: [28, 48] },
+      { id: "rocketdocs", name: "RocketDocs", logo: "assets/scatter-logos/rocketdocs.png", compose: [36, 72], mcp: [28, 76], work: [26, 40] },
+      { id: "visiblethread", name: "VisibleThread", logo: "assets/scatter-logos/visiblethread.png", compose: [38, 64], mcp: [30, 70], work: [30, 34] },
+      { id: "autogenai", name: "AutogenAI", logo: "assets/scatter-logos/autogenai.png", compose: [40, 76], mcp: [52, 84], work: [34, 50] },
+      { id: "arphie", name: "Arphie", logo: "assets/scatter-logos/arphie.png", compose: [42, 82], mcp: [56, 80], work: [36, 52] },
+      { id: "inventive", name: "Inventive", logo: "assets/scatter-logos/inventive.png", compose: [44, 68], mcp: [50, 74], work: [38, 48] },
+      { id: "pandadoc", name: "PandaDoc", logo: "assets/scatter-logos/pandadoc.png", compose: [46, 52], mcp: [26, 48], work: [42, 18] },
+      { id: "proposify", name: "Proposify", logo: "assets/scatter-logos/proposify.png", compose: [48, 46], mcp: [24, 44], work: [46, 16] },
+      { id: "qwilr", name: "Qwilr", logo: "assets/scatter-logos/qwilr.png", compose: [50, 42], mcp: [28, 40], work: [48, 20] },
+      { id: "betterproposals", name: "Better Proposals", logo: "assets/scatter-logos/betterproposals.png", compose: [44, 38], mcp: [22, 36], work: [44, 14] },
+      { id: "getaccept", name: "GetAccept", logo: "assets/scatter-logos/getaccept.png", compose: [52, 36], mcp: [30, 34], work: [50, 22] },
+      { id: "deltek", name: "Deltek", logo: "assets/scatter-logos/deltek.png", compose: [54, 90], mcp: [18, 88], work: [32, 62] },
+      { id: "unanet", name: "Unanet", logo: "assets/scatter-logos/unanet.png", compose: [56, 86], mcp: [20, 84], work: [34, 58] },
+      { id: "govdash", name: "GovDash", logo: "assets/scatter-logos/govdash.png", compose: [58, 80], mcp: [48, 86], work: [40, 64] },
+      { id: "salesforce", name: "Salesforce CPQ", logo: "assets/scatter-logos/salesforce.png", compose: [78, 76], mcp: [16, 58], work: [54, 56] },
+      { id: "conga", name: "Conga", logo: "assets/scatter-logos/conga.png", compose: [74, 70], mcp: [18, 54], work: [52, 54] },
+      { id: "orbit", name: "Orbit", orbit: true, compose: [60, 44], mcp: [88, 28], work: [82, 86] }
+    ];
+
+    const plots = [
+      { id: "plot-compose", field: "compose", axes: { top: "Seller-composed", bottom: "Buyer-composed", left: "Document-centered", right: "Decision-centered" } },
+      { id: "plot-mcp", field: "mcp", axes: { top: "Bid factory / volume response", bottom: "Scoped expert services", left: "Traditional app UI", right: "MCP / agent-native" } },
+      { id: "plot-work", field: "work", axes: { top: "Governed handoff into delivery", bottom: "Document is the destination", left: "Answer the given questionnaire", right: "Compose the opportunity" } }
+    ];
+
+    function mark(v, field) {
+      const [x, y] = v[field];
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "xy-mark" + (v.orbit ? " orbit" : "");
+      el.style.left = x + "%";
+      el.style.top = (100 - y) + "%";
+      el.setAttribute("aria-label", v.name);
+      const tip = document.createElement("span");
+      tip.className = "tip";
+      tip.textContent = v.name;
+      if (v.orbit) {
+        const chip = document.createElement("span");
+        chip.className = "orbit-chip";
+        chip.textContent = "◒";
+        el.appendChild(chip);
+      } else {
+        const img = document.createElement("img");
+        img.src = v.logo;
+        img.alt = "";
+        el.appendChild(img);
+      }
+      el.appendChild(tip);
+      return el;
+    }
+
+    plots.forEach(function (plot) {
+      const root = document.getElementById(plot.id);
+      ["top", "bottom", "left", "right"].forEach(function (side) {
+        const lab = document.createElement("div");
+        lab.className = "xy-axis " + side;
+        lab.textContent = plot.axes[side];
+        root.appendChild(lab);
+      });
+      vendors.forEach(function (v) { root.appendChild(mark(v, plot.field)); });
+    });
+
+    const roster = document.getElementById("roster");
+    vendors.forEach(function (v) {
+      const row = document.createElement("span");
+      if (v.orbit) {
+        const chip = document.createElement("span");
+        chip.className = "orbit-chip";
+        chip.textContent = "◒";
+        row.appendChild(chip);
+      } else {
+        const img = document.createElement("img");
+        img.src = v.logo;
+        img.alt = "";
+        row.appendChild(img);
+      }
+      row.appendChild(document.createTextNode(v.name));
+      roster.appendChild(row);
+    });
+  </script>
+</body>
+</html>

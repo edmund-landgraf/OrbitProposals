@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="How the Proposal Manager becomes Orbit’s multi-tenant architecture without a second codebase.">
+  <title>One codebase. Two stacks. Many orgs later. — Orbit Proposal</title>
+  <link rel="stylesheet" href="/styles.css?v=docs-article">
+</head>
+<body class="docs-page">
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="brand" href="/"><span class="brand-mark">◒</span><span>orbit<span class="brand-light">proposal</span></span></a>
+    <nav class="main-nav">
+      <a href="/architecture.html">Architecture</a>
+      <a href="/docs">Docs</a>
+      <a class="nav-cta" href="/#contact">Start a proposal <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+<main class="inner-page">
+  <section class="inner-hero">
+    <div class="container">
+      <div class="plan-col">
+        <p class="eyebrow dark">Architecture note</p>
+        <h1>One codebase. Two stacks. Many orgs later.</h1>
+        <p>Orbit is the Proposal Manager with organization isolation added, so the same tree can run as Unwhelm’s instance or as a multi-tenant host.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="paper-body plan-col">
+        <p class="lead-paragraph">The Proposal Manager already covers drafting, review, signing, billing, and MCP access for agents. Orbit keeps that application and adds a tenant layer so more than one organization can share the software. Unwhelm continues to run the same build on its own host and database, with a single organization.</p>
+        <p>There is one product tree. Changes go into that tree. Unwhelm’s deployment and Orbit’s deployment differ by configuration, data, and how many organizations exist — not by a second codebase.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="plan-col">
+        <p class="eyebrow dark">Deployments</p>
+        <h2 class="plan-visual-title">Application tree and the two deployments</h2>
+      </div>
+      <figure class="tenant-diagram" aria-label="Proposal Manager shared by Unwhelm and Orbit">
+        <div class="tenant-diagram-app">
+          <span class="arch-label">Shared tree</span>
+          <h3>Proposal Manager</h3>
+          <p>Portal, Express API, MCP tools, Prisma, and magic-link sessions. One repository, deployed independently on each stack.</p>
+          <div class="arch-pills">
+            <span>Portal</span>
+            <span>REST API</span>
+            <span>MCP</span>
+            <span>Postgres</span>
+          </div>
+        </div>
+        <div class="tenant-diagram-fork" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+        <div class="tenant-diagram-stacks">
+          <div class="arch-layer client-layer">
+            <span class="arch-label">Unwhelm instance</span>
+            <h3>One organization</h3>
+            <p>Separate host, Postgres, and MCP URL. Existing Unwhelm data stays on this database. Public signup and extra organizations are disabled.</p>
+          </div>
+          <div class="arch-layer control-layer">
+            <span class="arch-label">Orbit instance</span>
+            <h3>Many organizations</h3>
+            <p>Separate host and Postgres. Each customer is an organization. Tokens, lists, and writes are scoped to that organization.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="paper-body plan-col">
+        <h2>Proposal Manager components</h2>
+        <p>Production runs three processes. The browser uses the portal. An agent uses the MCP server. Both call the Express API. Only the API opens Postgres. The MCP process forwards the caller’s bearer token; it does not choose an organization.</p>
+        <p>Sign-in is magic links and cookie sessions. MCP clients use hashed access tokens and scopes. Pricing, templates, and proposal structure are stored in Postgres. Orbit keeps these components as they are.</p>
+
+        <h2>Tenant layer</h2>
+        <p>Each data request gets a tenant context: the user, the organization they are acting in, membership role, and token scopes. Cookie sessions store the selected organization. An MCP token is issued for one organization at consent and keeps that value on refresh. Tools do not accept an organization id from the model; the organization comes from the token.</p>
+        <p>A person acts in an organization through membership (owner, admin, member, client, guest). An organization invite grants workspace access. A proposal guest invite still applies to one proposal. New Orbit customers receive their own organization.</p>
+        <p>Queries include that organization id. Platform catalog and templates remain the defaults; a new organization is given its own copy. Try-me environments are short-lived organizations, marked so cleanup cannot remove a customer organization. Per-organization e-sign credentials and a plan record can be added later.</p>
+
+        <h2>Scope of the change</h2>
+        <p>Customers share one Postgres schema with an organization id on tenant rows. There is no second product repository and no separate single-tenant build. An Unwhelm deployment is the same queries with one organization in the database, so the organization switcher does not appear. A packaged self-host option, if it is offered later, would be this same install. The repository stays private.</p>
+
+        <h2>Sequence</h2>
+        <p>Routes resolve a tenant context and filter lists by organization, including staff users, who see only their organization. Signup, invites, and roles follow so a second organization can exist. Catalog and library copies are then per organization. Sandbox flags and optional per-organization signing come after that. Unwhelm’s processes can point at this build once tenant context and org-scoped lists are in place. Later product work is done in this repository and deployed to both stacks.</p>
+        <p>The UI follows the API: an organization switcher when a user has more than one membership, organization settings for owners, and MCP documentation that the OAuth grant is for the selected organization.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <a class="brand" href="/"><span class="brand-mark">◒</span><span>orbit<span class="brand-light">proposal</span></span></a>
+    <span>Architecture note · Orbit Proposal</span>
+  </div>
+</footer>
+</body>
+</html>
