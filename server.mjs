@@ -47,6 +47,8 @@ const marketingPages = new Map([
   ["/tools.html", "tools.html"],
   ["/security", "security.html"],
   ["/security.html", "security.html"],
+  ["/guardrails", "guardrails.html"],
+  ["/guardrails.html", "guardrails.html"],
   ["/workflow", "workflow.html"],
   ["/workflow.html", "workflow.html"],
   ["/product", "product.html"],
