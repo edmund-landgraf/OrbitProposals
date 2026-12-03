@@ -22,9 +22,6 @@ The console, subscription flow, plan synchronization, and Proposal Manager contr
 ## Architecture and planning
 
 - [Product and deployment architecture](docs/product-and-deployment-architecture.md) — boundaries, plans, identity, payment separation, and tenant lifecycle.
-- [Phase 1 Orbit Console coding plan](docs/phase-1-orbit-console-coding-plan.md) — console scope, mockup mapping, sequence, and release gates.
-- [Tenant platform implementation plan](docs/tenant-platform-implementation.md) — ownership, API boundary, and rollout.
-- [Website claims gap analysis](docs/website-claims-gap-analysis.md) — customer-facing statements and implementation evidence.
 - [STACK.md](STACK.md) — current processes, ports, and deployment transition.
 
 ## Related work
