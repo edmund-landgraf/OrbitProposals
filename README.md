@@ -1,34 +1,34 @@
 # Orbit Proposals
 
-**Orbit Proposal** is the multi-tenant product (in progress). This repository combines:
+**Orbit Proposals** is the shared, multi-tenant hosted service for the Proposal Manager. This repository is being refocused around Orbit's marketing and signup experience, subscription billing, plan catalog copy, tenant provisioning, and platform administration.
 
-1. **Marketing** — static pages under `marketing/` (Orbit brand).
-2. **App** — the Unwhelm proposal manager, imported from [UnwhelmNet20/orbit-proposals](https://github.com/edmund-landgraf/UnwhelmNet20/tree/main/orbit-proposals).
+## Product boundary
 
-Both are served by **one Node web process** (`server.mjs`). The API and MCP servers are separate processes from `app/`, same pattern as unwhelm.net.
+- Customers sign up through Orbit, including for a free account. Orbit provisions the organization and first administrator in the Proposal Manager and returns the customer's Proposal Manager URL.
+- Orbit owns subscription/payment processing and a table-driven copy of the commercial plan catalog.
+- The Proposal Manager owns proposal workflows, organization users/workspaces, its table-driven feature/limit definitions, and customer proposal payments.
+- Orbit synchronizes plan assignments and authenticated lifecycle commands to the Proposal Manager.
+- Enterprise customers receive a separate, branded Proposal Manager instance. Unwhelm is the first dedicated enterprise/dogfooding customer.
+- The Proposal Manager is intended to move into its own canonical repository, separate from the Unwhelm company marketing site.
 
-Read **[STACK.md](STACK.md)** for architecture, ports, and migration steps.
+The existing app snapshot and single-process layout are transitional. Do not add new Proposal Manager features to a duplicate copy here. See [product and deployment architecture](docs/product-and-deployment-architecture.md) and [STACK.md](STACK.md).
 
-## Quick start (marketing only)
+## Quick start
 
-```bash
-npm start
-# http://127.0.0.1:3300
-```
+Run npm start from the repository root to serve the Orbit marketing site at http://127.0.0.1:3300.
 
-## Full stack locally
+The console, subscription flow, plan synchronization, and Proposal Manager control API are being built as separate Orbit-owned pieces.
 
-```bash
-npm run import-app
-cd app && cp .env.example .env && npm install && npm run build:all && cd ..
-npm start
-# Terminal 2: cd app && npm run dev:api
-# Terminal 3: cd app && npm run dev
-```
+## Architecture and planning
 
-Production deploy: `deploy/README.md` and `scripts/deploy-vps.sh`.
+- [Product and deployment architecture](docs/product-and-deployment-architecture.md) — boundaries, plans, identity, payment separation, and tenant lifecycle.
+- [Phase 1 Orbit Console coding plan](docs/phase-1-orbit-console-coding-plan.md) — console scope, mockup mapping, sequence, and release gates.
+- [Tenant platform implementation plan](docs/tenant-platform-implementation.md) — ownership, API boundary, and rollout.
+- [Website claims gap analysis](docs/website-claims-gap-analysis.md) — customer-facing statements and implementation evidence.
+- [STACK.md](STACK.md) — current processes, ports, and deployment transition.
 
-## Planning docs
+## Related work
 
-- **[/docs](/docs)** — multi-tenant work groups (HTML). Raw: [/docs/orbit_multi_tenant.md](/docs/orbit_multi_tenant.md)
-- `app/MULTI_USER_PLAN.md` — current-code inventory and phases
+- [Plan sync and authenticated lifecycle commands — issue #12](https://github.com/edmund-landgraf/OrbitProposals/issues/12)
+- [Managed identity and signup provisioning — issue #11](https://github.com/edmund-landgraf/OrbitProposals/issues/11)
+- [Separate Proposal Manager from Unwhelm marketing — issue #10](https://github.com/edmund-landgraf/OrbitProposals/issues/10)
