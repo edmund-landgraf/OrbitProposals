@@ -1,5 +1,5 @@
 /**
- * Orbit Proposals - one Node process for marketing (static) + product app (Vite dist).
+ * Orbit Proposals — one Node process for marketing (static) + product app (Vite dist).
  * Marketing lives in ./marketing. After `scripts/import-app-from-unwhelm`, the app is ./app with dist/ from build:all.
  */
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
@@ -69,6 +69,11 @@ const marketingAssets = new Map([
   ["/scatter-logo-data.js", "scatter-logo-data.js"],
 ]);
 
+const seoFiles = new Map([
+  ["/robots.txt", "robots.txt"],
+  ["/sitemap.xml", "sitemap.xml"],
+]);
+
 const clientOnlyRoutes = new Set(["/admin", "/portal", "/mcp/explained-b"]);
 let appRoutes = loadAppRoutes();
 
@@ -108,6 +113,7 @@ const mimeTypes = new Map([
   [".pdf", "application/pdf"],
   [".md", "text/markdown; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
+  [".xml", "application/xml; charset=utf-8"],
 ]);
 
 const docsFilePattern = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -193,6 +199,15 @@ export function handleRequest(request, response) {
   }
   const normalized = pathname.replace(/\/+$/, "") || "/";
 
+  const seoFile = seoFiles.get(normalized);
+  if (seoFile) {
+    const file = marketingFile(seoFile);
+    if (file) {
+      sendFile(file, response, { "Cache-Control": "public, max-age=3600" });
+      return;
+    }
+  }
+
   const asset = marketingAssets.get(normalized);
   if (asset) {
     const file = marketingFile(asset);
@@ -233,7 +248,7 @@ export function handleRequest(request, response) {
   }
 
   response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", ...securityHeaders });
-  response.end(hasAppBuild() ? "Not found" : "Not found (app dist missing - run npm run import-app && npm run build:all)");
+  response.end(hasAppBuild() ? "Not found" : "Not found (app dist missing — run npm run import-app && npm run build:all)");
 }
 
 function proxyOrbitConsole(request, response, pathname) {
@@ -264,6 +279,7 @@ function proxyOrbitConsole(request, response, pathname) {
   });
   request.pipe(upstream);
 }
+
 
 if (process.env.ORBIT_SERVER_NO_LISTEN !== "1") {
   createServer(handleRequest).listen(port, host, () => {
