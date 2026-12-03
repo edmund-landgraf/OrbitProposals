@@ -69,6 +69,11 @@ const marketingAssets = new Map([
   ["/scatter-logo-data.js", "scatter-logo-data.js"],
 ]);
 
+const seoFiles = new Map([
+  ["/robots.txt", "robots.txt"],
+  ["/sitemap.xml", "sitemap.xml"],
+]);
+
 const clientOnlyRoutes = new Set(["/admin", "/portal", "/mcp/explained-b"]);
 let appRoutes = loadAppRoutes();
 
@@ -108,6 +113,7 @@ const mimeTypes = new Map([
   [".pdf", "application/pdf"],
   [".md", "text/markdown; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
+  [".xml", "application/xml; charset=utf-8"],
 ]);
 
 const docsFilePattern = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -186,6 +192,15 @@ export function handleRequest(request, response) {
     return;
   }
   const normalized = pathname.replace(/\/+$/, "") || "/";
+
+  const seoFile = seoFiles.get(normalized);
+  if (seoFile) {
+    const file = marketingFile(seoFile);
+    if (file) {
+      sendFile(file, response, { "Cache-Control": "public, max-age=3600" });
+      return;
+    }
+  }
 
   const asset = marketingAssets.get(normalized);
   if (asset) {
