@@ -9,7 +9,10 @@
     "import-app": "powershell -ExecutionPolicy Bypass -File scripts/import-app-from-unwhelm.ps1",
     "build:app": "npm --prefix app run build:all",
     "build:all": "npm run build:app",
-    "deploy:vps": "bash scripts/deploy-vps.sh"
+    "deploy:vps": "bash scripts/deploy-vps.sh",
+    "dev:orbit-console": "npm --prefix orbit-console run dev",
+    "build:orbit-console": "npm --prefix orbit-console install && npm --prefix orbit-console run build",
+    "start:orbit-console": "npm --prefix orbit-console start"
   },
   "engines": {
     "node": ">=20"

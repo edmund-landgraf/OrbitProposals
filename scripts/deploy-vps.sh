@@ -38,9 +38,20 @@ if [[ -f app/package.json ]]; then
   npm --prefix app run build:all
 fi
 
-echo "==> pm2 restart orbit-web (and orbit-api / orbit-mcp when ecosystem is installed)"
+if [[ -f orbit-console/package.json ]]; then
+  echo "==> orbit-console npm install"
+  npm --prefix orbit-console install
+  if [[ "$DO_MIGRATE" -eq 1 ]]; then
+    echo "==> orbit-console database migrations"
+    npm --prefix orbit-console run db:migrate
+  fi
+  echo "==> orbit-console build"
+  npm --prefix orbit-console run build
+fi
+
+echo "==> pm2 restart Orbit Proposals services"
 if pm2 describe orbit-web &>/dev/null; then
-  pm2 restart orbit-web orbit-api orbit-mcp --update-env 2>/dev/null || pm2 restart orbit-web --update-env
+  pm2 startOrReload ecosystem.config.cjs --update-env
 else
   echo "First deploy: sudo bash deploy/install-orbit-proposals.sh" >&2
   exit 1

@@ -28,5 +28,14 @@ module.exports = {
         HOST: "127.0.0.1",
       },
     },
+    {
+      name: "orbit-console",
+      cwd: __dirname + "/orbit-console",
+      script: "dist-server/server/index.js",
+      env: {
+        ORBIT_CONSOLE_PORT: "3401",
+        ORBIT_CONSOLE_HOST: "127.0.0.1",
+      },
+    },
   ],
 };

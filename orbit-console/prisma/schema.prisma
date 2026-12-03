@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ConsoleAuditEvent {
+  id             String   @id @default(uuid()) @db.Uuid
+  actorEmail     String
+  action         String
+  targetType     String?
+  targetId       String?
+  requestId      String
+  createdAt      DateTime @default(now())
+  details        Json     @default("{}")
+
+  @@index([createdAt])
+  @@index([actorEmail, createdAt])
+  @@index([targetType, targetId])
+}
