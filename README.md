@@ -11,7 +11,7 @@ Read **[STACK.md](STACK.md)** for architecture, ports, and migration steps.
 
 ## Orbit Console
 
-The platform operator UI/API lives in `orbit-console/`. It uses React, Express, Prisma, and PostgreSQL, and reads organization data from one server-configured Proposal Manager API. It adds no MCP server. See [orbit-console/README.md](orbit-console/README.md) for local setup. The API serves the built UI on port 3401; Vite development uses port 3400.
+The platform operator UI/API lives in `orbit-console/`. It uses React, Express, Prisma, and PostgreSQL, and reads organization data from one server-configured Proposal Manager API. It adds no MCP server. See [orbit-console/README.md](orbit-console/README.md) for local setup. The root web server exposes the built UI at `/console` and forwards `/console-api/*` to the API on port 3401; Vite development uses port 3400.
 
 ## Quick start (marketing only)
 

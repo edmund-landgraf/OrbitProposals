@@ -1,11 +1,11 @@
 /**
- * Orbit Proposals — one Node process for marketing (static) + product app (Vite dist).
+ * Orbit Proposals - one Node process for marketing (static) + product app (Vite dist).
  * Marketing lives in ./marketing. After `scripts/import-app-from-unwhelm`, the app is ./app with dist/ from build:all.
  */
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createServer } from "node:http";
+import { createServer, request as proxyRequest } from "node:http";
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 const marketingRoot = join(repoRoot, "marketing");
@@ -69,11 +69,6 @@ const marketingAssets = new Map([
   ["/scatter-logo-data.js", "scatter-logo-data.js"],
 ]);
 
-const seoFiles = new Map([
-  ["/robots.txt", "robots.txt"],
-  ["/sitemap.xml", "sitemap.xml"],
-]);
-
 const clientOnlyRoutes = new Set(["/admin", "/portal", "/mcp/explained-b"]);
 let appRoutes = loadAppRoutes();
 
@@ -113,7 +108,6 @@ const mimeTypes = new Map([
   [".pdf", "application/pdf"],
   [".md", "text/markdown; charset=utf-8"],
   [".txt", "text/plain; charset=utf-8"],
-  [".xml", "application/xml; charset=utf-8"],
 ]);
 
 const docsFilePattern = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
@@ -159,6 +153,12 @@ function appFile(urlPath) {
 }
 
 export function handleRequest(request, response) {
+  const rawPath = request.url?.split("?")[0] ?? "/";
+  if (rawPath === "/console" || rawPath.startsWith("/console/") || rawPath === "/console-api" || rawPath.startsWith("/console-api/")) {
+    proxyOrbitConsole(request, response, rawPath);
+    return;
+  }
+
   if (!request.url || (request.method !== "GET" && request.method !== "HEAD")) {
     response.writeHead(request.method === "GET" || request.method === "HEAD" ? 400 : 405);
     response.end();
@@ -192,15 +192,6 @@ export function handleRequest(request, response) {
     return;
   }
   const normalized = pathname.replace(/\/+$/, "") || "/";
-
-  const seoFile = seoFiles.get(normalized);
-  if (seoFile) {
-    const file = marketingFile(seoFile);
-    if (file) {
-      sendFile(file, response, { "Cache-Control": "public, max-age=3600" });
-      return;
-    }
-  }
 
   const asset = marketingAssets.get(normalized);
   if (asset) {
@@ -242,7 +233,36 @@ export function handleRequest(request, response) {
   }
 
   response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", ...securityHeaders });
-  response.end(hasAppBuild() ? "Not found" : "Not found (app dist missing — run npm run import-app && npm run build:all)");
+  response.end(hasAppBuild() ? "Not found" : "Not found (app dist missing - run npm run import-app && npm run build:all)");
+}
+
+function proxyOrbitConsole(request, response, pathname) {
+  const queryAt = request.url.indexOf("?");
+  const query = queryAt >= 0 ? request.url.slice(queryAt) : "";
+  let targetPath;
+  if (pathname === "/console") targetPath = "/";
+  else if (pathname.startsWith("/console/")) targetPath = pathname.slice("/console".length);
+  else if (pathname === "/console-api") targetPath = "/api";
+  else targetPath = `/api${pathname.slice("/console-api".length)}`;
+
+  const headers = { ...request.headers, host: "127.0.0.1:3401" };
+  delete headers.connection;
+  const upstream = proxyRequest({
+    hostname: "127.0.0.1",
+    port: 3401,
+    method: request.method,
+    path: `${targetPath}${query}`,
+    headers,
+  }, (upstreamResponse) => {
+    response.writeHead(upstreamResponse.statusCode ?? 502, { ...upstreamResponse.headers, ...securityHeaders });
+    upstreamResponse.pipe(response);
+  });
+  upstream.on("error", () => {
+    if (response.headersSent) { response.destroy(); return; }
+    response.writeHead(503, { "Content-Type": "text/plain; charset=utf-8", ...securityHeaders });
+    response.end("Orbit Console is starting or unavailable.");
+  });
+  request.pipe(upstream);
 }
 
 if (process.env.ORBIT_SERVER_NO_LISTEN !== "1") {

@@ -9,7 +9,7 @@ Orbit Console is the small platform-admin web app. It has a React web layer, an 
 3. Run `npm run db:generate` and `npm run db:migrate`.
 4. Start the API and web dev server with `npm run dev`.
 
-The web UI runs on port 3400 and proxies `/api` to port 3401. If Proposal Manager settings are absent or unreachable, the dashboard stays usable and shows an explicit empty/disconnected state. The admin token is only read by the server and is never sent to the browser.
+The web UI runs on port 3400 and proxies `/api` to port 3401. In production, the root Orbit web server exposes it at `/console` and forwards `/console-api/*` to the API process. If Proposal Manager settings are absent or unreachable, the dashboard stays usable and shows an explicit empty/disconnected state. The admin token is only read by the server and is never sent to the browser.
 
 ## Proposal Manager contract
 

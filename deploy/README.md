@@ -1,6 +1,6 @@
 # Orbit Proposal deployment
 
-Marketing and the compatibility product SPA share **one Node web process** (`server.mjs` on port **3300**). The compatibility API and MCP run from `app/` on **3301** and **3302** when `app/` is imported and built. Orbit Console runs separately on internal port **3401**, backed by its own PostgreSQL database. See [STACK.md](../STACK.md).
+Marketing and the compatibility product SPA share **one Node web process** (`server.mjs` on port **3300**). The compatibility API and MCP run from `app/` on **3301** and **3302** when `app/` is imported and built. Orbit Console runs separately on internal port **3401**, backed by its own PostgreSQL database, and is available through the main site at `/console`. See [STACK.md](../STACK.md).
 
 The DNS A record for `orbit-proposals.unwhelm.net` should point to `204.12.245.235`.
 

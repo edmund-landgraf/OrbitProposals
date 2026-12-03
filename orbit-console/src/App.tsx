@@ -13,6 +13,7 @@ type Overview = {
   metrics: { organizations: number; members: number } | null;
 };
 type Section = "overview" | "organizations" | "billing" | "usage" | "activity" | "team";
+const apiBase = import.meta.env.DEV ? "/api" : "/console-api";
 
 const navigation: { id: Section; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -24,7 +25,7 @@ const navigation: { id: Section; label: string; icon: typeof LayoutDashboard }[]
 ];
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(`${apiBase}${path.replace(/^\/api/, "")}`, {
     credentials: "same-origin",
     ...init,
     headers: { "content-type": "application/json", ...init?.headers },
